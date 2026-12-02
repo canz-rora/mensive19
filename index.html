@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Mensive 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Hati melayang di background -->
+  <div id="bg-hearts"></div>
+  <canvas id="confetti"></canvas>
+
+  <!-- Lagu (taruh file mp3 kamu di folder music/ dengan nama lagu.mp3) -->
+  <audio id="bgm" src="music/lagu.mp3" loop preload="auto"></audio>
+  <button id="muteBtn" class="hidden" aria-label="Musik">🔊</button>
+
+  <!-- SPLASH: wajib diklik supaya browser ngizinin lagu autoplay -->
+  <div id="splash">
+    <div class="splash-box">
+      <div class="big-emoji pulse">💌</div>
+      <h1>Ada sesuatu buat kamu...</h1>
+      <p>Nyalain suaranya ya 🎧</p>
+      <button id="startBtn" class="btn">Buka 💖</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 1: PRANK -->
+  <section class="page" id="p1">
+    <div class="card">
+      <div class="big-emoji bounce">🥺</div>
+      <h2 id="p1-title">Pertanyaan penting nih...</h2>
+      <p id="p1-q" class="question">Kamu sayang aku nggak?</p>
+      <div class="btn-row" id="p1-btns">
+        <button id="yesBtn" class="btn">Sayang 💕</button>
+        <button id="noBtn" class="btn btn-no">Nggak</button>
+      </div>
+      <p id="p1-hint" class="hint"></p>
+
+      <!-- Prank fake loading -->
+      <div id="fake" class="hidden">
+        <p id="fake-text">Memproses data cinta...</p>
+        <div class="bar"><div id="bar-fill"></div></div>
+        <p id="fake-pct">0%</p>
+      </div>
+      <div id="prank-done" class="hidden">
+        <div class="big-emoji shake">😝</div>
+        <h2>PRANK!! Hihihi 🤣</h2>
+        <p>Tenang, nggak ada yang error kok.<br>Tapi ada kejutan beneran di depan 👉</p>
+        <button class="btn" data-goto="2">Lanjut yuk 🎮</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: MINIGAME -->
+  <section class="page hidden" id="p2">
+    <div class="card wide">
+      <h2>🎮 Tangkap Hati Cinta</h2>
+      <p class="hint">Tap hati ❤️ sebanyak <b id="target">12</b>. Awas hati patah 💔 (-1)!</p>
+      <div class="hud">
+        <span>Skor: <b id="score">0</b></span>
+        <span>Waktu: <b id="time">25</b>s</span>
+      </div>
+      <div id="arena"></div>
+      <div id="game-end" class="hidden">
+        <h3 id="end-title"></h3>
+        <button id="retryBtn" class="btn hidden">Coba lagi 🔁</button>
+        <button id="nextBtn" class="btn hidden" data-goto="3">Buka ucapannya 💌</button>
+      </div>
+      <button id="startGame" class="btn">Mulai ▶</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: UCAPAN -->
+  <section class="page hidden" id="p3">
+    <div class="card wide letter">
+      <div class="big-emoji pulse">🎉</div>
+      <h1 id="p3-title" class="glow"></h1>
+      <div id="p3-text"></div>
+      <div id="p3-end" class="hidden">
+        <div class="big-emoji heartbeat">❤️</div>
+        <p class="sign" id="p3-sign"></p>
+        <button class="btn" id="againBtn">🎆 Meriahin lagi</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
